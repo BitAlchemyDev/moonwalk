@@ -1,0 +1,12 @@
+# The tools that build the website. `uv run tools/build_site.py` sets up .venv from this and uv.lock.
+[project]
+name = "moonwalk-site"
+version = "0"
+requires-python = ">=3.9"
+dependencies = [
+    "jinja2>=3.1,<4",
+    "markdown>=3.5,<4",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block heading %}Support{% endblock %}
+{% block description %}Troubleshooting and problem reports for MoonWalk.{% endblock %}
+
+{% block main %}
+    <h2 id="troubleshooting-faq">Troubleshooting FAQ</h2>
+    {#- the questions and answers: one "##" heading for each question #}
+    {%- for item in sections("content/support.md") %}
+    <details>
+      <summary>{{ item.title }}</summary>
+      {{ item.text }}
+    </details>
+    {%- endfor %}
+
+    <h2 id="report-a-problem">Report a problem</h2>
+    <p><a href="https://github.com/BitAlchemyDev/moonwalk/issues">Open an issue on GitHub</a>. Include your player model, firmware version, MoonWalk version, what you did and what happened. Issues are public, so leave out personal information.</p>
+{%- endblock %}

@@ -1,0 +1,232 @@
+:root {
+  color-scheme: dark;                 /* the logos are drawn for dark backgrounds */
+  --bg: #0a0e19;
+  --grid: rgb(122 150 210 / .09);
+  --panel: #111726;
+  --line: #2b3550;
+  --edge: #4a5878;
+  --text: #c3cbdc;
+  --muted: #8e99b3;
+  --bright: #f4f7ff;
+  --cyan: #46c8ff;
+  --violet: #8d8cff;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--sans);
+}
+
+.hero, .masthead, main, footer {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+h1 { margin: 0; }
+h2, h3 { color: var(--bright); line-height: 1.25; }
+h2 { font-size: 1.75rem; margin: 0 0 1.25rem; }
+h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+
+/* tab bar */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem;
+  background: var(--panel);
+  border-bottom: 2px solid var(--line);
+}
+.tabs a {
+  padding: .8rem .75rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tabs a::before { content: "[ " / ""; }
+.tabs a::after { content: " ]" / ""; }
+.tabs a:hover, .tabs a:focus-visible { color: var(--bright); }
+.tabs a[aria-current="page"] { color: var(--cyan); }
+
+/* overview header */
+.hero { text-align: center; padding-top: 4rem; }
+
+.logo {
+  width: min(100%, 46rem);
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+/* a box whose border has the corners cut out, one pixel block square */
+.soon, article {
+  box-shadow: 0 -3px 0 var(--edge), 0 3px 0 var(--edge), -3px 0 0 var(--edge), 3px 0 0 var(--edge);
+}
+
+.soon {
+  display: inline-block;
+  margin: 1rem 0 .5rem;
+  padding: .35rem 1rem;
+  background: var(--panel);
+  color: var(--bright);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.soon::before { content: "✦ " / ""; color: var(--cyan); }
+
+.tagline {
+  max-width: 46rem;
+  margin: 1rem auto;
+  font: 800 clamp(1.75rem, 5vw, 2.75rem)/1.15 var(--sans);
+  text-wrap: balance;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  background-clip: text;
+  color: transparent;
+}
+.lead { color: var(--muted); margin: .25rem 0; }
+.hero .player { margin: 2.5rem auto 0; }
+
+/* headings of the other pages */
+.masthead { text-align: center; padding-top: 3rem; }
+.masthead h1 { color: var(--bright); font-size: clamp(2rem, 6vw, 2.75rem); }
+
+section, main h2 { padding-top: 4rem; }
+section h2 { padding-top: 0; }
+table { border-collapse: collapse; }
+th, td { padding: .35rem 1.5rem .35rem 0; text-align: left; vertical-align: top; }
+thead:not(:has(th:not(:empty))) { display: none; }
+blockquote { margin: 1rem 0; background: var(--panel); border-left: 4px solid var(--violet); padding: .75rem 1rem; }
+blockquote p { margin: 0; }
+
+.features {
+  display: grid;
+  gap: 1.25rem;
+}
+
+article {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  background: #0d111e;
+  padding: 2rem;
+  box-shadow: 0 -1px 0 var(--edge), 0 1px 0 var(--edge), -1px 0 0 var(--edge), 1px 0 0 var(--edge);
+}
+article:nth-child(even) { flex-direction: row-reverse; }      /* the screenshot changes sides on each row */
+
+/* carousel.js adds these: the slides share one grid cell, so the panel keeps the height of the tallest */
+.carousel { --slide-time: 8s; }
+.carousel .features { overflow: hidden; padding: 1px; }        /* the padding leaves room for the panel's border */
+.carousel article { grid-area: 1 / 1; flex-direction: row; visibility: hidden; }
+.carousel article.on { visibility: visible; }
+#features.carousel { max-width: 57.5rem; }                     /* room for the arrows */
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; }
+.stage .arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--bright);
+  font: 1.75rem/1 var(--sans);
+  padding: 0 0 .25rem;
+  cursor: pointer;
+}
+.stage .arrow:hover { border-color: var(--cyan); color: var(--cyan); }
+.controls { display: flex; align-items: center; justify-content: center; margin-top: 1.25rem; }
+.controls button { border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: .25rem .5rem; }
+.controls button:hover { color: var(--bright); }
+/* a dot for each feature; the current one stretches into a bar that fills until the next */
+.controls .dot { box-sizing: content-box; width: .5rem; padding: .6rem .25rem; transition: width .3s; }
+.controls .dot.on { width: 3rem; }
+.dot::before, .dot i { display: block; height: .5rem; border-radius: .25rem; }
+.dot::before { content: ""; background: var(--line); }
+.dot:hover::before { background: var(--edge); }
+.dot i { width: 0; margin-top: -.5rem; background: var(--cyan); }
+.dot.on i { animation: fill var(--slide-time) linear forwards; }
+.paused .dot.on i { animation-play-state: paused; }
+.dot.full i { animation: none; width: 100%; }
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .controls .dot { transition: none; }
+  .dot.on i { animation: none; width: 100%; }       /* no rotating by itself */
+}
+.text { flex: 1; min-width: 0; }
+article h3 { color: var(--cyan); font-size: 1.4rem; margin-top: 0; }
+article p { margin: 0; }
+article p + p { margin-top: 1rem; }
+#features { max-width: 50.5rem; margin: 0 auto; padding-top: 1.5rem; }              /* narrow panels keep the player near its text */
+.text { font-size: 1.15rem; }
+.text ul { margin: 1rem 0 0; padding-left: 1.25rem; }
+.text li { margin-bottom: .5rem; }
+/* static/player.svg is a 570 x 998 drawing with its screen at 75,128, 411 x 685 */
+.player {
+  position: relative;
+  flex: none;
+  width: 16rem;
+  max-width: 100%;
+  aspect-ratio: 570 / 998;
+  background: url(static/player.svg) center / contain no-repeat;
+}
+.shot {
+  position: absolute;
+  left: 13.158%;
+  top: 12.826%;
+  width: 72.105%;
+  height: 68.637%;
+}
+
+/* narrow screens: the screenshot goes under its text */
+@media (max-width: 40rem) {
+  article, article:nth-child(even), .carousel article { flex-direction: column; gap: 1.5rem; padding: 1.25rem; }
+  .text { align-self: stretch; }
+  .player { align-self: center; }
+  .carousel .player { margin-top: auto; }      /* at the same height on every slide */
+  .stage { gap: .25rem; }
+  .stage .arrow { width: 2rem; height: 2rem; font-size: 1.35rem; }
+}
+
+main a { color: var(--cyan); }
+li { margin-bottom: .75rem; }
+li::marker { color: var(--cyan); }
+
+pre {
+  overflow-x: auto;
+  margin: 1rem 0 0;
+  padding: .75rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: .85rem;
+}
+li pre { margin-top: .5rem; background: var(--panel); }
+
+/* the questions on the support page */
+details { border-bottom: 1px solid var(--line); }
+summary { padding: .9rem 0; color: var(--bright); font-weight: 600; cursor: pointer; }
+summary::marker { color: var(--cyan); }
+details p { margin: 0 0 1rem; }
+main > h2 + details { margin-top: 0; }
+
+/* a band across the whole window, like the tab bar, with its text in line with the page */
+footer {
+  max-width: none;
+  margin-top: 4rem;
+  padding: 1rem max(1.25rem, (100% - 59.5rem) / 2) 2rem;
+  background: var(--panel);
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  font-size: .8rem;
+}
